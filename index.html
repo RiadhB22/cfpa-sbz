@@ -216,4 +216,15 @@ const poser=()=>{
 };
 new MutationObserver(poser).observe(document.getElementById("app"),{childList:true,subtree:true});poser();
 })();
+</script><style>#app textarea{resize:none}#app textarea:not([rows="8"]){max-height:calc(6.75em + 6px);overflow-y:auto}</style><script>
+(()=>{
+const lignes=t=>{const avant=t.style.cssText;t.style.cssText+=";height:0;min-height:0;max-height:none;overflow:hidden";const c=getComputedStyle(t),n=Math.round((t.scrollHeight-parseFloat(c.paddingTop)-parseFloat(c.paddingBottom))/parseFloat(c.lineHeight));t.style.cssText=avant;return n};
+document.addEventListener("beforeinput",e=>{const t=e.target;if(t.tagName==="TEXTAREA")t.avant=t.value},true);
+document.addEventListener("input",e=>{
+ const t=e.target;if(t.tagName!=="TEXTAREA")return;
+ const max=t.rows===8?20:5;
+ if(t.avant!==undefined&&t.value.length>t.avant.length&&lignes(t)>max){const p=Math.max(0,t.selectionStart-(t.value.length-t.avant.length));t.value=t.avant;t.setSelectionRange(p,p)}
+ if(t.rows!==8){t.style.height="auto";t.style.height=(t.scrollHeight+2)+"px"}
+},true);
+})();
 </script></body></html>
