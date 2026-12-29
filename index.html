@@ -188,7 +188,7 @@ function afficher(){
  $("h2",main,"Déclencheur : observez, puis donnez vos idées");
  $("p",main,"Regardez les images. Écrivez le plus possible de mots en rapport avec le thème. Ce n'est pas noté.","consigne");
  const d=$("div",main,null,"decl"),v=$("div",d,null,"vignettes");
- T.images.forEach(src=>{const i=$("img",v);i.src=src;i.alt="Image du thème";i.onclick=()=>{const g=$("div",zone,null,"grande");$("img",g).src=src;g.onclick=()=>g.remove()}});
+ $("p",v,"⏳ Chargement des images…","charge");
  const b=$("div",d,null,"brain"),f=$("form",b,null,"saisie"),inp=$("input",f);inp.placeholder="Écrivez un mot puis Entrée";inp.maxLength=22;inp.autocomplete="off";inp.lang="fr";inp.spellcheck=true;$("button",f,"Ajouter","btn");
  const carte=$("div",b,null,"carte"),info=$("p",b,null,"fil"),cle="decl"+E.s;
  const dessiner=()=>{
@@ -207,11 +207,11 @@ function afficher(){
 new MutationObserver(lien).observe(document.getElementById("app"),{childList:true,subtree:true});lien();
 })();
 </script><style>.vignettes{display:grid;grid-template-columns:1fr 1fr}.vignettes img{width:175px;height:118px}.grande img{width:92%;height:88%;max-width:none;max-height:none;object-fit:contain;background:none}</style>
-<script src="photos.js"></script>
+<style>.charge{grid-column:1/-1;width:358px;height:244px;display:grid;place-items:center;border:2px dashed #cfdcd3;border-radius:12px;color:#1f5c3a;animation:clign 1.2s infinite alternate}@keyframes clign{to{opacity:.4}}</style><script>(function charger(){const s=document.createElement("script");s.src="photos.js";s.onload=()=>document.getElementById("app").append(document.createComment(""));s.onerror=()=>{s.remove();const p=document.querySelector(".charge");if(p)p.textContent="Connexion faible, nouvel essai…";setTimeout(charger,4000)};document.body.append(s)})()</script>
 <script>
 (()=>{
 const poser=()=>{
- const v=document.querySelector(".vignettes");if(!v||v.dataset.photos)return;v.dataset.photos=1;v.textContent="";
+ const v=document.querySelector(".vignettes");if(!v||v.dataset.photos||!window.PHOTOS)return;v.dataset.photos=1;v.textContent="";
  ((window.PHOTOS||[])[E.s]||[]).forEach(src=>{const i=$("img",v);i.src=src;i.alt="Image du thème";i.onclick=()=>{const g=$("div",document.getElementById("zone"),null,"grande");$("img",g).src=src;g.onclick=()=>g.remove()}});
 };
 new MutationObserver(poser).observe(document.getElementById("app"),{childList:true,subtree:true});poser();
